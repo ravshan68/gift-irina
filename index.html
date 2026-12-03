@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Твой подарок ✧</title>
+    <title>С Днём Рождения! ✧</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
 
         * {
             margin: 0;
@@ -14,7 +14,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: radial-gradient(circle at center, #2a0a18 0%, #14040c 100%);
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
             display: flex;
@@ -22,13 +22,37 @@
             align-items: center;
             overflow: hidden;
             position: relative;
-            color: white;
+            color: #fff;
         }
 
-        /* Блёстки на фоне */
+        /* --- САЛЮТ НА ФОНЕ --- */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 15px 3px #ff6b9d,
+                0 0 30px 5px #ffb3c6,
+                0 0 50px 10px #ff6b9d;
+            opacity: 0;
+            animation: explode 4s infinite;
+        }
+
+        .fw1 { top: 20%; left: 15%; animation-delay: 0s; }
+        .fw2 { top: 30%; right: 20%; animation-delay: 1.5s; }
+        .fw3 { bottom: 25%; left: 25%; animation-delay: 3s; }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 0; }
+            20% { opacity: 1; box-shadow: 0 0 20px 5px #ff6b9d, 0 0 40px 10px #ffb3c6; }
+            50% { transform: scale(25); opacity: 0.6; }
+            100% { transform: scale(40); opacity: 0; }
+        }
+
         .sparkle {
             position: absolute;
-            background: white;
+            background: #fff;
             border-radius: 50%;
             opacity: 0;
             animation: twinkle 3s infinite;
@@ -45,9 +69,10 @@
             padding: 20px;
             max-width: 500px;
             width: 100%;
+            /* Убираем общую прозрачность контейнера, чтобы не ломала анимации */
         }
 
-        /* --- Стили для экрана с паролем --- */
+        /* --- Экран пароля --- */
         #passwordScreen {
             display: flex;
             flex-direction: column;
@@ -55,18 +80,26 @@
             animation: fadeIn 1s forwards;
         }
 
-        /* Новый блок подсказки */
+        .birthday-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #ffb3c6;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+            animation: float 4s infinite ease-in-out;
+        }
+
         .hint-box {
-            background: rgba(249, 212, 35, 0.1);
-            border: 1px dashed #f9d423;
+            background: rgba(255, 107, 157, 0.1);
+            border: 1px dashed #ff6b9d;
             border-radius: 15px;
             padding: 15px 20px;
             margin-bottom: 25px;
             font-size: 0.9rem;
             font-style: italic;
-            color: #f9d423;
+            color: #ffb3c6;
             max-width: 90%;
-            box-shadow: 0 0 15px rgba(249, 212, 35, 0.1);
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.1);
         }
 
         .hint-box strong {
@@ -80,8 +113,8 @@
         }
 
         .lock-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
             animation: float 3s infinite ease-in-out;
         }
 
@@ -89,8 +122,8 @@
             padding: 15px 20px;
             font-size: 1.2rem;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            background: rgba(0, 0, 0, 0.3);
             color: white;
             text-align: center;
             outline: none;
@@ -102,8 +135,8 @@
         }
 
         .password-input:focus {
-            border-color: #f9d423;
-            box-shadow: 0 0 15px rgba(249, 212, 35, 0.3);
+            border-color: #ff6b9d;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
         }
 
         .password-button {
@@ -112,14 +145,16 @@
             font-weight: 600;
             border: none;
             border-radius: 10px;
-            background: linear-gradient(45deg, #f9d423, #ff4e50);
-            color: #1a1a2e;
+            background: linear-gradient(45deg, #ff6b9d, #ffb3c6);
+            color: #14040c;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
         }
 
         .password-button:hover {
             transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
         }
 
         .error-text {
@@ -130,34 +165,36 @@
             transition: opacity 0.3s;
         }
 
-        /* --- Остальные стили --- */
+        /* --- Основной экран (Подарок) --- */
+        #mainContainer {
+            display: none; /* Скрыт по умолчанию */
+        }
+
         .greeting {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             font-weight: 300;
             margin-bottom: 10px;
-            opacity: 0;
-            animation: fadeIn 1.5s forwards;
+            color: #ffb3c6;
         }
 
         .name {
-            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
             font-weight: 600;
-            background: linear-gradient(45deg, #f9d423, #ff4e50);
+            background: linear-gradient(45deg, #ff6b9d, #ffb3c6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 30px;
-            opacity: 0;
-            animation: fadeIn 1.5s 0.5s forwards;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.2);
         }
 
         .gift-box {
-            width: 150px;
-            height: 150px;
+            width: 130px;
+            height: 130px;
             margin: 0 auto 30px;
             cursor: pointer;
             position: relative;
-            opacity: 0;
-            animation: fadeIn 1.5s 1s forwards, float 3s infinite ease-in-out;
+            animation: float 3s infinite ease-in-out;
             transition: transform 0.3s;
         }
 
@@ -168,34 +205,37 @@
         .gift-box svg {
             width: 100%;
             height: 100%;
-            fill: #ff4e50;
-            filter: drop-shadow(0 0 20px rgba(255, 78, 80, 0.5));
+            fill: #ff6b9d;
+            filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.6));
         }
 
         .instruction {
             font-size: 0.9rem;
             font-weight: 300;
-            color: #aaa;
+            color: #ffb3c6;
             margin-top: 10px;
-            opacity: 0;
-            animation: fadeIn 1.5s 1.5s forwards;
+        }
+
+        /* --- Сертификат --- */
+        #certificateContainer {
+            display: none; /* Скрыт по умолчанию */
         }
 
         .certificate {
-            display: none;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(20, 4, 12, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 107, 157, 0.3);
             border-radius: 20px;
             padding: 40px 30px;
-            box-shadow: 0 0 50px rgba(249, 212, 35, 0.2);
-            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            box-shadow: 0 0 60px rgba(255, 107, 157, 0.2);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
         .certificate h1 {
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
             margin-bottom: 15px;
-            color: #f9d423;
+            color: #ffb3c6;
         }
 
         .certificate p {
@@ -206,8 +246,8 @@
         }
 
         .code-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 2px dashed #f9d423;
+            background: rgba(255, 107, 157, 0.1);
+            border: 2px dashed #ff6b9d;
             border-radius: 10px;
             padding: 20px;
             margin: 20px 0;
@@ -217,12 +257,17 @@
             color: #fff;
             user-select: all;
             cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .code-box:hover {
+            background: rgba(255, 107, 157, 0.2);
         }
 
         .code-box small {
             display: block;
             font-size: 0.7rem;
-            color: #888;
+            color: #ffb3c6;
             letter-spacing: normal;
             margin-top: 10px;
             font-family: 'Montserrat', sans-serif;
@@ -230,6 +275,7 @@
 
         .heart {
             font-size: 2rem;
+            color: #ff6b9d;
             animation: pulse 1.5s infinite;
             display: inline-block;
             margin-top: 10px;
@@ -257,27 +303,32 @@
 </head>
 <body>
 
-    <!-- ЭКРАН ВВОДА ПАРОЛЯ -->
+    <!-- Фейерверки на фоне -->
+    <div class="firework fw1"></div>
+    <div class="firework fw2"></div>
+    <div class="firework fw3"></div>
+
+    <!-- ЭКРАН 1: ВВОД ПАРОЛЯ -->
     <div class="container" id="passwordScreen">
-        <div class="lock-icon">🔒</div>
+        <h1 class="birthday-title">С ДНЁМ РОЖДЕНИЯ!</h1>
+        <div class="lock-icon">🎁</div>
         
-        <!-- БЛОК ПОДСКАЗКИ -->
         <div class="hint-box">
             <strong>Подсказка</strong>
             <!-- Поменяй текст ниже на свою загадку -->
-            Сколько тебе, напомни?
+            Наша первая дата или твоё второе имя?
         </div>
 
-        <p style="margin-bottom: 20px; font-weight: 300; font-size: 0.9rem;">Введи секретный код</p>
+        <p style="margin-bottom: 20px; font-weight: 300; font-size: 0.9rem; color: #ffb3c6;">Введи секретный код</p>
         <input type="text" id="passwordInput" class="password-input" placeholder="Код..." autocomplete="off">
         <button class="password-button" onclick="checkPassword()">Открыть ✧</button>
         <p class="error-text" id="errorText">Неверный код, попробуй ещё раз</p>
     </div>
 
-    <!-- ОСНОВНОЙ ЭКРАН С ПОДАРКОМ -->
-    <div class="container" id="mainContainer" style="display: none;">
-        <div class="greeting">Привет,</div>
-        <div class="name" id="recipientName">[Ира] ✧</div>
+    <!-- ЭКРАН 2: ПОДАРОК (появляется после пароля) -->
+    <div class="container" id="mainContainer">
+        <div class="greeting">С днём рождения,</div>
+        <div class="name" id="recipientName">[ИРА] ✧</div>
         
         <div class="gift-box" id="giftBox" onclick="openGift()">
             <svg viewBox="0 0 24 24">
@@ -287,15 +338,15 @@
         <div class="instruction">Нажми на подарок ^_^</div>
     </div>
 
-    <!-- ЭКРАН С СЕРТИФИКАТОМ -->
-    <div class="container" id="certificateContainer" style="display: none;">
+    <!-- ЭКРАН 3: СЕРТИФИКАТ (появляется после клика) -->
+    <div class="container" id="certificateContainer">
         <div class="certificate">
             <h1>✦ СЕРТИФИКАТ ✦</h1>
             <p>Тебе выдан безлимитный доступ к красоте.</p>
-            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[2000]</span> ₽</p>
+            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[Сумма]</span> ₽</p>
             
             <div class="code-box" onclick="copyCode()">
-                [555555555555]
+                [555555555]
                 <small>(нажми, чтобы скопировать)</small>
             </div>
             
@@ -305,13 +356,13 @@
     </div>
 
     <script>
-        // Создаем блёстки на фоне
-        for (let i = 0; i < 50; i++) {
+        // Создаем звезды на фоне
+        for (let i = 0; i < 40; i++) {
             const sparkle = document.createElement('div');
             sparkle.classList.add('sparkle');
             sparkle.style.left = Math.random() * 100 + 'vw';
             sparkle.style.top = Math.random() * 100 + 'vh';
-            sparkle.style.width = Math.random() * 3 + 1 + 'px';
+            sparkle.style.width = Math.random() * 2 + 1 + 'px';
             sparkle.style.height = sparkle.style.width;
             sparkle.style.animationDelay = Math.random() * 3 + 's';
             sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
@@ -319,7 +370,6 @@
         }
 
         // --- НАСТРОЙКА ПАРОЛЯ ---
-        // Измени этот текст на свой код (например, "любовь", "1234", "подарок")
         const SECRET_PASSWORD = "23"; 
 
         function checkPassword() {
@@ -329,12 +379,11 @@
             const mainContainer = document.getElementById('mainContainer');
 
             if (input === SECRET_PASSWORD) {
+                // Скрываем экран пароля и принудительно показываем экран с подарком
                 passwordScreen.style.display = 'none';
                 mainContainer.style.display = 'block';
-                // перезапускаем анимации появления
-                mainContainer.style.opacity = '0';
-                setTimeout(() => { mainContainer.style.opacity = '1'; }, 50);
             } else {
+                // Ошибка
                 errorText.style.opacity = '1';
                 setTimeout(() => { errorText.style.opacity = '0'; }, 2000);
             }
@@ -350,29 +399,22 @@
         function openGift() {
             const mainContainer = document.getElementById('mainContainer');
             const certContainer = document.getElementById('certificateContainer');
-            const giftBox = document.getElementById('giftBox');
             
-            giftBox.style.transform = 'scale(2)';
-            giftBox.style.opacity = '0';
-            mainContainer.style.transition = 'opacity 0.5s';
-            mainContainer.style.opacity = '0';
-            
-            setTimeout(() => {
-                mainContainer.style.display = 'none';
-                certContainer.style.display = 'block';
-            }, 500);
+            // Скрываем подарок, показываем сертификат
+            mainContainer.style.display = 'none';
+            certContainer.style.display = 'block';
         }
 
         function copyCode() {
-            const code = '[55555555555555555555555555555555]';
+            const code = '[555555555555555555555]';
             navigator.clipboard.writeText(code).then(() => {
                 const small = document.querySelector('.code-box small');
                 const originalText = small.innerText;
                 small.innerText = 'Скопировано! ✧';
-                small.style.color = '#f9d423';
+                small.style.color = '#fff';
                 setTimeout(() => {
                     small.innerText = originalText;
-                    small.style.color = '#888';
+                    small.style.color = '#ffb3c6';
                 }, 2000);
             });
         }
