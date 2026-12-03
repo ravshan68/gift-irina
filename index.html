@@ -47,6 +47,90 @@
             width: 100%;
         }
 
+        /* --- Стили для экрана с паролем --- */
+        #passwordScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s forwards;
+        }
+
+        /* Новый блок подсказки */
+        .hint-box {
+            background: rgba(249, 212, 35, 0.1);
+            border: 1px dashed #f9d423;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #f9d423;
+            max-width: 90%;
+            box-shadow: 0 0 15px rgba(249, 212, 35, 0.1);
+        }
+
+        .hint-box strong {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 5px;
+            font-style: normal;
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .password-input {
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            outline: none;
+            width: 80%;
+            max-width: 300px;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .password-input:focus {
+            border-color: #f9d423;
+            box-shadow: 0 0 15px rgba(249, 212, 35, 0.3);
+        }
+
+        .password-button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #f9d423, #ff4e50);
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .password-button:hover {
+            transform: scale(1.05);
+        }
+
+        .error-text {
+            color: #ff4e50;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* --- Остальные стили --- */
         .greeting {
             font-size: 1.5rem;
             font-weight: 300;
@@ -173,7 +257,25 @@
 </head>
 <body>
 
-    <div class="container" id="mainContainer">
+    <!-- ЭКРАН ВВОДА ПАРОЛЯ -->
+    <div class="container" id="passwordScreen">
+        <div class="lock-icon">🔒</div>
+        
+        <!-- БЛОК ПОДСКАЗКИ -->
+        <div class="hint-box">
+            <strong>Подсказка</strong>
+            <!-- Поменяй текст ниже на свою загадку -->
+            Где мы все позанкомились?
+        </div>
+
+        <p style="margin-bottom: 20px; font-weight: 300; font-size: 0.9rem;">Введи секретный код</p>
+        <input type="text" id="passwordInput" class="password-input" placeholder="Код..." autocomplete="off">
+        <button class="password-button" onclick="checkPassword()">Открыть ✧</button>
+        <p class="error-text" id="errorText">Неверный код, попробуй ещё раз</p>
+    </div>
+
+    <!-- ОСНОВНОЙ ЭКРАН С ПОДАРКОМ -->
+    <div class="container" id="mainContainer" style="display: none;">
         <div class="greeting">Привет,</div>
         <div class="name" id="recipientName">[Ира] ✧</div>
         
@@ -185,18 +287,19 @@
         <div class="instruction">Нажми на подарок ^_^</div>
     </div>
 
+    <!-- ЭКРАН С СЕРТИФИКАТОМ -->
     <div class="container" id="certificateContainer" style="display: none;">
         <div class="certificate">
             <h1>✦ СЕРТИФИКАТ ✦</h1>
             <p>Тебе выдан безлимитный доступ к красоте.</p>
-            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[2000]</span> ₽</p>
+            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[Сумма]</span> ₽</p>
             
             <div class="code-box" onclick="copyCode()">
-                [хуй те]
+                [а хер тебе]
                 <small>(нажми, чтобы скопировать)</small>
             </div>
             
-            <p>Действует до: бесконечности.<br>Погасить можно в любом магазине или онлайн.</p>
+            <p>Действует до: бесконечности.<br>Погасить можно магазине твоей мечты.</p>
             <div class="heart">♡</div>
         </div>
     </div>
@@ -215,12 +318,40 @@
             document.body.appendChild(sparkle);
         }
 
+        // --- НАСТРОЙКА ПАРОЛЯ ---
+        // Измени этот текст на свой код (например, "любовь", "1234", "подарок")
+        const SECRET_PASSWORD = "Чайка"; 
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.trim().toLowerCase();
+            const errorText = document.getElementById('errorText');
+            const passwordScreen = document.getElementById('passwordScreen');
+            const mainContainer = document.getElementById('mainContainer');
+
+            if (input === SECRET_PASSWORD) {
+                passwordScreen.style.display = 'none';
+                mainContainer.style.display = 'block';
+                // перезапускаем анимации появления
+                mainContainer.style.opacity = '0';
+                setTimeout(() => { mainContainer.style.opacity = '1'; }, 50);
+            } else {
+                errorText.style.opacity = '1';
+                setTimeout(() => { errorText.style.opacity = '0'; }, 2000);
+            }
+        }
+
+        // Отправка по Enter
+        document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
         function openGift() {
             const mainContainer = document.getElementById('mainContainer');
             const certContainer = document.getElementById('certificateContainer');
             const giftBox = document.getElementById('giftBox');
             
-            // Анимация исчезновения подарка
             giftBox.style.transform = 'scale(2)';
             giftBox.style.opacity = '0';
             mainContainer.style.transition = 'opacity 0.5s';
