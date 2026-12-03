@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Днём Рождения! ✧</title>
+    <title>С Днём Рождения Ира! ✧</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
 
@@ -31,10 +31,7 @@
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            box-shadow: 
-                0 0 15px 3px #ff6b9d,
-                0 0 30px 5px #ffb3c6,
-                0 0 50px 10px #ff6b9d;
+            box-shadow: 0 0 15px 3px #ff6b9d, 0 0 30px 5px #ffb3c6, 0 0 50px 10px #ff6b9d;
             opacity: 0;
             animation: explode 4s infinite;
         }
@@ -69,17 +66,13 @@
             padding: 20px;
             max-width: 500px;
             width: 100%;
-            /* Убираем общую прозрачность контейнера, чтобы не ломала анимации */
         }
 
-        /* --- Экран пароля --- */
-        #passwordScreen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            animation: fadeIn 1s forwards;
-        }
+        /* --- ЭКРАНЫ --- */
+        .screen { display: none; }
+        .active { display: flex; flex-direction: column; align-items: center; animation: fadeIn 1s forwards; }
 
+        /* Экран 1: Пароль */
         .birthday-title {
             font-family: 'Playfair Display', serif;
             font-size: 2.2rem;
@@ -99,7 +92,6 @@
             font-style: italic;
             color: #ffb3c6;
             max-width: 90%;
-            box-shadow: 0 0 15px rgba(255, 107, 157, 0.1);
         }
 
         .hint-box strong {
@@ -139,7 +131,7 @@
             box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
         }
 
-        .password-button {
+        .btn {
             padding: 12px 30px;
             font-size: 1rem;
             font-weight: 600;
@@ -150,9 +142,10 @@
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            margin-top: 15px;
         }
 
-        .password-button:hover {
+        .btn:hover {
             transform: scale(1.05);
             box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
         }
@@ -165,11 +158,18 @@
             transition: opacity 0.3s;
         }
 
-        /* --- Основной экран (Подарок) --- */
-        #mainContainer {
-            display: none; /* Скрыт по умолчанию */
+        /* Экран 2: Поздравление */
+        .congrats-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.2);
         }
 
+        /* Экран 3: Подарок */
         .greeting {
             font-size: 1.2rem;
             font-weight: 300;
@@ -198,9 +198,7 @@
             transition: transform 0.3s;
         }
 
-        .gift-box:hover {
-            transform: scale(1.1);
-        }
+        .gift-box:hover { transform: scale(1.1); }
 
         .gift-box svg {
             width: 100%;
@@ -216,11 +214,7 @@
             margin-top: 10px;
         }
 
-        /* --- Сертификат --- */
-        #certificateContainer {
-            display: none; /* Скрыт по умолчанию */
-        }
-
+        /* Экран 4: Сертификат */
         .certificate {
             background: rgba(20, 4, 12, 0.7);
             backdrop-filter: blur(15px);
@@ -260,9 +254,7 @@
             transition: background 0.3s;
         }
 
-        .code-box:hover {
-            background: rgba(255, 107, 157, 0.2);
-        }
+        .code-box:hover { background: rgba(255, 107, 157, 0.2); }
 
         .code-box small {
             display: block;
@@ -281,24 +273,10 @@
             margin-top: 10px;
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
     </style>
 </head>
 <body>
@@ -309,26 +287,38 @@
     <div class="firework fw3"></div>
 
     <!-- ЭКРАН 1: ВВОД ПАРОЛЯ -->
-    <div class="container" id="passwordScreen">
+    <div class="container screen active" id="screen-password">
         <h1 class="birthday-title">С ДНЁМ РОЖДЕНИЯ!</h1>
         <div class="lock-icon">🎁</div>
         
         <div class="hint-box">
             <strong>Подсказка</strong>
             <!-- Поменяй текст ниже на свою загадку -->
-            Наша первая дата или твоё второе имя?
+            Где мы отмечали новый год?
         </div>
 
         <p style="margin-bottom: 20px; font-weight: 300; font-size: 0.9rem; color: #ffb3c6;">Введи секретный код</p>
         <input type="text" id="passwordInput" class="password-input" placeholder="Код..." autocomplete="off">
-        <button class="password-button" onclick="checkPassword()">Открыть ✧</button>
+        <button class="btn" onclick="checkPassword()">Открыть ✧</button>
         <p class="error-text" id="errorText">Неверный код, попробуй ещё раз</p>
     </div>
 
-    <!-- ЭКРАН 2: ПОДАРОК (появляется после пароля) -->
-    <div class="container" id="mainContainer">
+    <!-- ЭКРАН 2: ПОЗДРАВЛЕНИЕ -->
+    <div class="container screen" id="screen-congrats">
+        <div class="lock-icon">✨</div>
+        <!-- Напиши здесь свой текст поздравления! -->
+        <p class="congrats-text">
+            С днём рождения!<br><br>
+            Желаю тебе всего наилучшего в жизни, чтоб было много новых знакомст и мало огорчений. 
+            А это тебе скромный сюрприз - от меня 😉
+        </p>
+        <button class="btn" onclick="nextFromCongrats()">Продолжить ✧</button>
+    </div>
+
+    <!-- ЭКРАН 3: ПОДАРОК -->
+    <div class="container screen" id="screen-gift">
         <div class="greeting">С днём рождения,</div>
-        <div class="name" id="recipientName">[ИРА] ✧</div>
+        <div class="name" id="recipientName">Ира✧</div>
         
         <div class="gift-box" id="giftBox" onclick="openGift()">
             <svg viewBox="0 0 24 24">
@@ -338,15 +328,15 @@
         <div class="instruction">Нажми на подарок ^_^</div>
     </div>
 
-    <!-- ЭКРАН 3: СЕРТИФИКАТ (появляется после клика) -->
-    <div class="container" id="certificateContainer">
+    <!-- ЭКРАН 4: СЕРТИФИКАТ -->
+    <div class="container screen" id="screen-cert">
         <div class="certificate">
             <h1>✦ СЕРТИФИКАТ ✦</h1>
             <p>Тебе выдан безлимитный доступ к красоте.</p>
-            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[Сумма]</span> ₽</p>
+            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">2000</span> ₽</p>
             
             <div class="code-box" onclick="copyCode()">
-                [555555555]
+                [5555555]
                 <small>(нажми, чтобы скопировать)</small>
             </div>
             
@@ -370,20 +360,20 @@
         }
 
         // --- НАСТРОЙКА ПАРОЛЯ ---
-        const SECRET_PASSWORD = "23"; 
+        const SECRET_PASSWORD = "Каштак"; 
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
 
         function checkPassword() {
             const input = document.getElementById('passwordInput').value.trim().toLowerCase();
             const errorText = document.getElementById('errorText');
-            const passwordScreen = document.getElementById('passwordScreen');
-            const mainContainer = document.getElementById('mainContainer');
 
             if (input === SECRET_PASSWORD) {
-                // Скрываем экран пароля и принудительно показываем экран с подарком
-                passwordScreen.style.display = 'none';
-                mainContainer.style.display = 'block';
+                showScreen('screen-congrats'); // Переход на экран поздравления
             } else {
-                // Ошибка
                 errorText.style.opacity = '1';
                 setTimeout(() => { errorText.style.opacity = '0'; }, 2000);
             }
@@ -396,17 +386,16 @@
             }
         });
 
+        function nextFromCongrats() {
+            showScreen('screen-gift'); // Переход на экран с подарком
+        }
+
         function openGift() {
-            const mainContainer = document.getElementById('mainContainer');
-            const certContainer = document.getElementById('certificateContainer');
-            
-            // Скрываем подарок, показываем сертификат
-            mainContainer.style.display = 'none';
-            certContainer.style.display = 'block';
+            showScreen('screen-cert'); // Переход на экран с сертификатом
         }
 
         function copyCode() {
-            const code = '[555555555555555555555]';
+            const code = '[5555555555555555]';
             navigator.clipboard.writeText(code).then(() => {
                 const small = document.querySelector('.code-box small');
                 const originalText = small.innerText;
