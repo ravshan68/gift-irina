@@ -292,14 +292,14 @@
         <div class="certificate">
             <h1>✦ СЕРТИФИКАТ ✦</h1>
             <p>Тебе выдан безлимитный доступ к красоте.</p>
-            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[Сумма]</span> ₽</p>
+            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[2000]</span> ₽</p>
             
             <div class="code-box" onclick="copyCode()">
-                [а хер тебе]
+                [555555555555]
                 <small>(нажми, чтобы скопировать)</small>
             </div>
             
-            <p>Действует до: бесконечности.<br>Погасить можно магазине твоей мечты.</p>
+            <p>Действует до: бесконечности.<br>Погасить можно в любом магазине или онлайн.</p>
             <div class="heart">♡</div>
         </div>
     </div>
@@ -364,7 +364,7 @@
         }
 
         function copyCode() {
-            const code = '[ХЕР ТЕ]';
+            const code = '[ТВОЙ-КОД-ЗДЕСЬ]';
             navigator.clipboard.writeText(code).then(() => {
                 const small = document.querySelector('.code-box small');
                 const originalText = small.innerText;
