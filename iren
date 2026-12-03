@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твой подарок ✧</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Блёстки на фоне */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 0.8; transform: scale(1); }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .greeting {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #f9d423, #ff4e50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1.5s 0.5s forwards;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1.5s 1s forwards, float 3s infinite ease-in-out;
+            transition: transform 0.3s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+
+        .gift-box svg {
+            width: 100%;
+            height: 100%;
+            fill: #ff4e50;
+            filter: drop-shadow(0 0 20px rgba(255, 78, 80, 0.5));
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #aaa;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 1.5s 1.5s forwards;
+        }
+
+        .certificate {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 0 50px rgba(249, 212, 35, 0.2);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .certificate h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #f9d423;
+        }
+
+        .certificate p {
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .code-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px dashed #f9d423;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            color: #fff;
+            user-select: all;
+            cursor: pointer;
+        }
+
+        .code-box small {
+            display: block;
+            font-size: 0.7rem;
+            color: #888;
+            letter-spacing: normal;
+            margin-top: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .heart {
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="greeting">Привет,</div>
+        <div class="name" id="recipientName">[Ира] ✧</div>
+        
+        <div class="gift-box" id="giftBox" onclick="openGift()">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+            </svg>
+        </div>
+        <div class="instruction">Нажми на подарок ^_^</div>
+    </div>
+
+    <div class="container" id="certificateContainer" style="display: none;">
+        <div class="certificate">
+            <h1>✦ СЕРТИФИКАТ ✦</h1>
+            <p>Тебе выдан безлимитный доступ к красоте.</p>
+            <p><strong>Золотое Яблоко</strong><br>Номинал: <span id="amount">[2000]</span> ₽</p>
+            
+            <div class="code-box" onclick="copyCode()">
+                [хуй те]
+                <small>(нажми, чтобы скопировать)</small>
+            </div>
+            
+            <p>Действует до: бесконечности.<br>Погасить можно в любом магазине или онлайн.</p>
+            <div class="heart">♡</div>
+        </div>
+    </div>
+
+    <script>
+        // Создаем блёстки на фоне
+        for (let i = 0; i < 50; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.width = Math.random() * 3 + 1 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(sparkle);
+        }
+
+        function openGift() {
+            const mainContainer = document.getElementById('mainContainer');
+            const certContainer = document.getElementById('certificateContainer');
+            const giftBox = document.getElementById('giftBox');
+            
+            // Анимация исчезновения подарка
+            giftBox.style.transform = 'scale(2)';
+            giftBox.style.opacity = '0';
+            mainContainer.style.transition = 'opacity 0.5s';
+            mainContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainContainer.style.display = 'none';
+                certContainer.style.display = 'block';
+            }, 500);
+        }
+
+        function copyCode() {
+            const code = '[ТВОЙ-КОД-ЗДЕСЬ]';
+            navigator.clipboard.writeText(code).then(() => {
+                const small = document.querySelector('.code-box small');
+                const originalText = small.innerText;
+                small.innerText = 'Скопировано! ✧';
+                small.style.color = '#f9d423';
+                setTimeout(() => {
+                    small.innerText = originalText;
+                    small.style.color = '#888';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
